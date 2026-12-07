@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>Falcon Learning Management System</h1>
+    <p>
+        Track courses, assignments,
+        enrollments, and grades.
+    </p>
+</section>
+
+<div class="stats"> 
+
+    <div class="card">
+        <h2>{{ stats.students }}</h2>
+        <p>Students</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ stats.courses }}</h2>
+        <p>Courses</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ stats.assignments }}</h2>
+        <p>Assignments</p>
+    </div>
+</div>
+
+{% endblock %}
