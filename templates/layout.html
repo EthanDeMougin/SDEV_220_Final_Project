@@ -1,22 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>working title</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-
-<body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/students">Students</a>
-        <a href="/courses">Courses</a>
-        <a href="/instructors">Instructors</a>
-    </nav>
-
-    <div class="container">
-        {% block content %}
-        {% endblock %}
-    </div>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}CampusFlow{% endblock %} | Learning Management</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="shell"><aside class="sidebar"><a class="brand" href="{{ url_for('home') }}"><span class="brandmark">C</span><span>CampusFlow<small>Learning management</small></span></a><div class="nav-caption">WORKSPACE</div><nav aria-label="Main navigation"><a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">▦ &nbsp; Overview</a><a class="{{ 'active' if request.endpoint in ('students', 'student_form') else '' }}" href="{{ url_for('students') }}">♙ &nbsp; Students</a><a class="{{ 'active' if request.endpoint in ('courses', 'course_form') else '' }}" href="{{ url_for('courses') }}">▤ &nbsp; Courses</a><a class="{{ 'active' if request.endpoint in ('instructors', 'instructor_form') else '' }}" href="{{ url_for('instructors') }}">◇ &nbsp; Instructors</a><a class="{{ 'active' if request.endpoint == 'enrollments' else '' }}" href="{{ url_for('enrollments') }}">✓ &nbsp; Enrollments</a></nav><div class="sidebar-foot">Python course project<br><span>Local demo application</span></div></aside>
+<main class="main"><header class="topbar"><span>Administration / <strong>{% block breadcrumb %}Overview{% endblock %}</strong></span><span class="avatar" aria-label="Administrator">AD</span></header><div class="content">{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div role="status" class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</div></main></div></body></html>

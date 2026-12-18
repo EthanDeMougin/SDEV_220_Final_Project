@@ -1,0 +1,82 @@
+{% extends 'layout.html' %}{% block title %}Enrollments{% endblock %}{% block breadcrumb %}Enrollments{% endblock %}{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">REGISTRATION</div>
+        <h1>Enrollments</h1>
+        <p>Connect students to the courses they're taking.</p>
+    </div>
+</div>
+
+<section class="panel form-panel">
+    <div class="panel-heading">
+        <h2>Enroll a student</h2>
+    </div>
+    {% if students and courses %}
+    <form method="post" action="{{ url_for('enrollment_create') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <label for="student_id">Student</label>
+        <select name="student_id" id="student_id" required>
+            <option value="">Choose a student</option>
+            {% for student in students %}
+            <option value="{{ student.id }}">
+                {{ student.name }} ({{ student.email }})
+            </option>
+            {% endfor %}
+        </select>
+        <label for="course_id">Course</label>
+        <select name="course_id" id="course_id" required>
+            <option value="">Choose a course</option>
+            {% for course in courses %}
+            <option value="{{ course.id }}">{{ course.title }}</option>
+            {% endfor %}
+        </select>
+        <div class="form-actions">
+            <button class="btn primary" type="submit">+ Enroll student</button>
+        </div>
+    </form>
+    {% else %}
+    <p class="hint">To add an enrollment, first create at least one student and one course.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Current enrollments <span class="pill">
+            {{ enrollments|length }}
+        </span></h2>
+    </div>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr>
+                    <td><strong>
+                        {{ enrollment.student.name }}
+                    </strong></td>
+                    <td>
+                        {{ enrollment.course.title }}
+                    </td>
+                    <td class="actions">
+                        <form method="post" action="{{ url_for('enrollment_delete', enrollment_id=enrollment.id) }}" onsubmit="return confirm('Remove this enrollment?')">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                            <button class="btn danger" type="submit">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty">No enrollments yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>{% endblock %}
+
