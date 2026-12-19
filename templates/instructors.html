@@ -1,2 +1,56 @@
-{% extends 'layout.html' %}{% block title %}Instructors{% endblock %}{% block breadcrumb %}Instructors{% endblock %}{% block content %}
-<div class="page-heading"><div><div class="eyebrow">FACULTY</div><h1>Instructors</h1><p>Keep your teaching staff and course assignments organized.</p></div><a class="btn primary" href="{{ url_for('instructor_form') }}">+ Add instructor</a></div><section class="panel"><div class="panel-heading"><h2>Faculty directory <span class="pill">{{ instructors|length }}</span></h2></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Courses</th><th>Actions</th></tr></thead><tbody>{% for person in instructors %}<tr><td><strong>{{ person.name }}</strong></td><td>{{ person.email }}</td><td>{{ person.department }}</td><td>{{ person.courses|length }}</td><td class="actions"><a class="btn secondary" href="{{ url_for('instructor_form', instructor_id=person.id) }}">Edit</a><form method="post" action="{{ url_for('instructor_delete', instructor_id=person.id) }}" onsubmit="return confirm('Delete this instructor? Their courses will remain unassigned.')"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn danger" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty">No instructors yet.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">FACULTY</div>
+        <h1>Instructors</h1>
+        <p>Keep your teaching staff and course assignments organized.</p>
+    </div>
+    <a class="btn primary" href="{{ url_for('instructor_form') }}">+ Add instructor</a>
+</div>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Faculty directory 
+            <span class="pill">{{ instructors|length }}</span>
+        </h2></div><div class="table-scroll">
+            <table><thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Courses</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in instructors %}
+                <tr>
+                    <td><strong>
+                        {{ person.name }}
+                    </strong></td>
+                    <td>
+                        {{ person.email }}
+                    </td>
+                    <td>
+                        {{ person.department }}
+                    </td>
+                    <td>
+                        {{ person.courses|length }}
+                    </td>
+                    <td class="actions">
+                        <a class="btn secondary" href="{{ url_for('instructor_form', instructor_id=person.id) }}">Edit</a>
+                        <form method="post" action="{{ url_for('instructor_delete', instructor_id=person.id) }}" onsubmit="return confirm('Delete this instructor? Their courses will remain unassigned.')">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                            <button class="btn danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">No instructors yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
