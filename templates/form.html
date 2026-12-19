@@ -1,10 +1,10 @@
 {% extends 'layout.html' %}{% block title %}{{ 'Edit' if object else 'Add' }} {{ kind|capitalize }}{% endblock %}{% block breadcrumb %}{{ kind|capitalize }} / {{ 'Edit' if object else 'Add' }}{% endblock %}{% block content %}
 <div class="page-heading">
     <div>
-        <div class="eyebrow">MANAGE RECORDS</div>
+        <div class="eyebrow">Manage Records</div>
         <h1>
             {{ 'Edit' if object else 'Add' }} {{ kind }}
-            </h1
+        </h1>
             ><p>Fill in the details below, then save your changes.</p>
         </div>
     </div>
