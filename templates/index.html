@@ -1,7 +1,7 @@
 {% extends 'layout.html' %}{% block title %}Overview{% endblock %}{% block content %}
 <div class="page-heading">
     <div>
-        <div class="eyebrow">WELCOME BACK</div>
+        <div class="eyebrow">Welcome Back!</div>
         <h1>Dashboard overview</h1>
         <p>Everything you need to manage your learning community.</p>
     </div>
@@ -13,28 +13,31 @@
         <strong>
             {{ stats.students }}
         </strong>
-        <small>Registered learners</small>
+        <small>Registered Learners</small>
     </a>
+    
     <a href="{{ url_for('courses') }}" class="metric">
         <span>Courses</span>
         <strong>
             {{ stats.courses }}
         </strong>
-        <small>Available classes</small>
+        <small>Available Classes</small>
     </a>
+    
     <a href="{{ url_for('instructors') }}" class="metric">
         <span>Instructors</span>
         <strong>
             {{ stats.instructors }}
         </strong>
-        <small>Teaching staff</small>
+        <small>Teaching Staff</small>
     </a>
+    
     <a href="{{ url_for('enrollments') }}" class="metric">
         <span>Enrollments</span>
         <strong>
             {{ stats.enrollments }}
         </strong>
-        <small>Active registrations</small>
+        <small>Active Registrations</small>
     </a>
 </div>
 
